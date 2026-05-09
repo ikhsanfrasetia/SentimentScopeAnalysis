@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  nlp-sentiment:
+    build: .
+    volumes:
+      - ./data:/app/data:ro
+      - ./output:/app/output
+    command: python scripts/main.py --input /app/data/reviews.csv --output /app/output/results.csv
+    environment:
+      - PYTHONPATH=/app
